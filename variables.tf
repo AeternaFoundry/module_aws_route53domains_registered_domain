@@ -75,6 +75,9 @@ Optional:
         - phone_number (optional)
         - state (optional)
         - zip_code (optional)
+    - timeouts (block):
+        - create (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -154,6 +157,10 @@ EOT
       phone_number      = optional(string)
       state             = optional(string)
       zip_code          = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

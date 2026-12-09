@@ -98,5 +98,13 @@ resource "aws_route53domains_registered_domain" "route53domains_registered_domai
       zip_code          = tech_contact.value.zip_code
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      update = timeouts.value.update
+    }
+  }
 }
 
